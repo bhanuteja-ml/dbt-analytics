@@ -1,0 +1,130 @@
+version: 2
+
+models:
+  - name: fct_claims
+    description: "Claim-grain fact table loaded incrementally (delete+insert upsert on claim_id, watermark on source updated_at with a 30-day lookback). One row per claim with rolled-up amounts and adjudication flags."
+    columns:
+      - name: claim_id
+        description: "Unique claim identifier; incremental upsert key."
+        data_tests:
+          - unique
+          - not_null
+      - name: member_id
+        description: "Member who received the service."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_members')
+                field: member_id
+      - name: provider_id
+        description: "Provider who delivered the service."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_providers')
+                field: provider_id
+      - name: claim_date
+        description: "Date of service."
+      - name: received_date
+        description: "Date the claim was received."
+      - name: claim_status
+        description: "Adjudication status."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["paid", "denied", "pending", "adjusted"]
+      - name: is_paid_claim
+        description: "True when status is paid or adjusted."
+      - name: is_denied_claim
+        description: "True when status is denied."
+      - name: line_count
+        description: "Number of valid lines on the claim."
+      - name: total_units
+        description: "Total units of service."
+      - name: billed_amount
+        description: "Total billed amount in dollars."
+      - name: allowed_amount
+        description: "Total allowed amount in dollars."
+      - name: paid_amount
+        description: "Total paid amount in dollars."
+      - name: paid_to_allowed_ratio
+        description: "Paid divided by allowed."
+      - name: days_to_receive
+        description: "Days between service date and claim receipt."
+      - name: updated_at
+        description: "Source last-updated timestamp; incremental watermark."
+
+  - name: dim_members
+    description: "Current member dimension built from the SCD2 snapshot's current rows, enriched with lifetime claim aggregates."
+    columns:
+      - name: member_id
+        description: "Unique member identifier."
+        data_tests:
+          - unique
+          - not_null
+      - name: first_name
+        description: "Member first name."
+      - name: last_name
+        description: "Member last name."
+      - name: date_of_birth
+        description: "Member date of birth."
+      - name: gender
+        description: "Member gender; null when not reported."
+      - name: state
+        description: "Current two-letter state code."
+      - name: plan_type
+        description: "Current health plan product type."
+      - name: enrolled_date
+        description: "Date the member enrolled."
+      - name: lifetime_claim_count
+        description: "Total claims for this member across all history in the warehouse."
+      - name: lifetime_paid_amount
+        description: "Total paid amount across the member's claims, in dollars."
+      - name: last_claim_date
+        description: "Most recent claim (service) date for this member."
+
+  - name: dim_providers
+    description: "Provider dimension with lifetime claim volume, paid totals, and denial rate."
+    columns:
+      - name: provider_id
+        description: "Unique provider identifier."
+        data_tests:
+          - unique
+          - not_null
+      - name: provider_name
+        description: "Provider organization name."
+      - name: specialty
+        description: "Clinical specialty; null when not reported."
+      - name: state
+        description: "Two-letter state code."
+      - name: lifetime_claim_count
+        description: "Total claims billed by this provider."
+      - name: lifetime_paid_amount
+        description: "Total paid amount to this provider, in dollars."
+      - name: denial_rate
+        description: "Share of the provider's claims with denied status (0–1)."
+
+  - name: agg_monthly_claims
+    description: "Monthly claims summary over a generated month spine: every month in the fact's range appears once, with explicit zeros for claim-free months."
+    columns:
+      - name: month_start
+        description: "First day of the claim (service) month."
+        data_tests:
+          - unique
+          - not_null
+      - name: claim_count
+        description: "Claims with service dates in the month."
+      - name: paid_claim_count
+        description: "Paid/adjusted claims in the month."
+      - name: denied_claim_count
+        description: "Denied claims in the month."
+      - name: billed_amount
+        description: "Total billed amount in dollars."
+      - name: allowed_amount
+        description: "Total allowed amount in dollars."
+      - name: paid_amount
+        description: "Total paid amount in dollars."
+      - name: avg_days_to_receive
+        description: "Average days from service to claim receipt; null for claim-free months."
