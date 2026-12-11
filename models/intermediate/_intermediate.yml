@@ -1,0 +1,66 @@
+version: 2
+
+models:
+  - name: int_claim_lines_rolled_up
+    description: "Claim lines aggregated to claim grain (counts, units, billed/allowed/paid sums, paid-to-allowed ratio). Orphan lines are excluded by an inner join to claim headers."
+    columns:
+      - name: claim_id
+        description: "Claim identifier; one row per claim that has at least one valid line."
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_claims')
+                field: claim_id
+      - name: line_count
+        description: "Number of valid claim lines rolled into this claim."
+      - name: total_units
+        description: "Total units of service across the claim's lines."
+      - name: billed_amount
+        description: "Total billed amount in dollars."
+      - name: allowed_amount
+        description: "Total allowed amount in dollars."
+      - name: paid_amount
+        description: "Total paid amount in dollars."
+      - name: paid_to_allowed_ratio
+        description: "Paid divided by allowed; null when allowed is zero."
+
+  - name: int_claims_with_amounts
+    description: "Claim headers joined to rolled-up amounts with adjudication flags (is_paid_claim, is_denied_claim) and days_to_receive. The claim-grain input for all marts."
+    columns:
+      - name: claim_id
+        description: "Claim identifier; one row per claim."
+        data_tests:
+          - unique
+          - not_null
+      - name: member_id
+        description: "Member who received the service."
+      - name: provider_id
+        description: "Provider who delivered the service."
+      - name: claim_date
+        description: "Date of service."
+      - name: received_date
+        description: "Date the claim was received."
+      - name: claim_status
+        description: "Adjudication status."
+      - name: updated_at
+        description: "Source last-updated timestamp; incremental watermark."
+      - name: line_count
+        description: "Number of valid lines on the claim."
+      - name: total_units
+        description: "Total units of service."
+      - name: billed_amount
+        description: "Total billed amount in dollars."
+      - name: allowed_amount
+        description: "Total allowed amount in dollars."
+      - name: paid_amount
+        description: "Total paid amount in dollars."
+      - name: paid_to_allowed_ratio
+        description: "Paid divided by allowed."
+      - name: is_paid_claim
+        description: "True when the claim status is paid or adjusted."
+      - name: is_denied_claim
+        description: "True when the claim status is denied."
+      - name: days_to_receive
+        description: "Days between date of service and claim receipt."
