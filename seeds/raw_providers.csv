@@ -1,0 +1,61 @@
+provider_id,provider_name,specialty,state,updated_at
+P0001,Nakamura Medical Group 1,Internal Medicine,IL,2026-01-05 08:00:00
+P0002,Larsen Medical Group 2,Radiology,FL,2026-01-05 08:00:00
+P0003,Garcia Medical Group 3,Family Medicine,WA,2026-01-05 08:00:00
+P0004,Fischer Medical Group 4,Orthopedics,IL,2026-01-05 08:00:00
+P0005,Tanaka Medical Group 5,Orthopedics,OH,2026-01-05 08:00:00
+P0006,Patel Medical Group 6,Physical Therapy,FL,2026-01-05 08:00:00
+P0007,Fischer Medical Group 7,Internal Medicine,FL,2026-01-05 08:00:00
+P0008,Reyes Medical Group 8,Orthopedics,OH,2026-01-05 08:00:00
+P0009,Reyes Medical Group 9,Family Medicine,AZ,2026-01-05 08:00:00
+P0010,Lindqvist Medical Group 10,,NC,2026-01-05 08:00:00
+P0011,Novak Medical Group 11,Dermatology,CA,2026-01-05 08:00:00
+P0012,Sharma Medical Group 12,Internal Medicine,FL,2026-01-05 08:00:00
+P0013,Tanaka Medical Group 13,Cardiology,TX,2026-01-05 08:00:00
+P0014,Tanaka Medical Group 14,Physical Therapy,OH,2026-01-05 08:00:00
+P0015,Sharma Medical Group 15,Physical Therapy,NY,2026-01-05 08:00:00
+P0016,Costa Medical Group 16,Pediatrics,AZ,2026-01-05 08:00:00
+P0017,Sharma Medical Group 17,Cardiology,CO,2026-01-05 08:00:00
+P0018,Novikova Medical Group 18,Radiology,CO,2026-01-05 08:00:00
+P0019,Nakamura Medical Group 19,Dermatology,CA,2026-01-05 08:00:00
+P0020,Novikova Medical Group 20,Family Medicine,NC,2026-01-05 08:00:00
+P0021,Brooks Medical Group 21,Family Medicine,CA,2026-01-05 08:00:00
+P0022,Fischer Medical Group 22,Pediatrics,IL,2026-01-05 08:00:00
+P0023,Ortiz Medical Group 23,Dermatology,NY,2026-01-05 08:00:00
+P0024,Patel Medical Group 24,Physical Therapy,OH,2026-01-05 08:00:00
+P0025,Larsen Medical Group 25,Dermatology,IL,2026-01-05 08:00:00
+P0026,Murphy Medical Group 26,Internal Medicine, WA ,2026-01-05 08:00:00
+P0027,Bennett Medical Group 27,Physical Therapy,NC,2026-01-05 08:00:00
+P0028,Novak Medical Group 28,Radiology,AZ,2026-01-05 08:00:00
+P0029,Brooks Medical Group 29,Cardiology,FL,2026-01-05 08:00:00
+P0030,Fischer Medical Group 30,Internal Medicine,NY,2026-01-05 08:00:00
+P0031,Kim Medical Group 31,Radiology,CA,2026-01-05 08:00:00
+P0032,Ahmed Medical Group 32,Dermatology,NC,2026-01-05 08:00:00
+P0033,Sharma Medical Group 33,Orthopedics,AZ,2026-01-05 08:00:00
+P0034,Fischer Medical Group 34,Family Medicine,WA,2026-01-05 08:00:00
+P0035,Sharma Medical Group 35,Dermatology,NC,2026-01-05 08:00:00
+P0036,Reyes Medical Group 36,Pediatrics,AZ,2026-01-05 08:00:00
+P0037,Lindqvist Medical Group 37,Physical Therapy,AZ,2026-01-05 08:00:00
+P0038,Haddad Medical Group 38,Radiology,NY,2026-01-05 08:00:00
+P0039,Patel Medical Group 39,Radiology,TX,2026-01-05 08:00:00
+P0040,Tanaka Medical Group 40,Orthopedics,OH,2026-01-05 08:00:00
+P0041,Ortiz Medical Group 41,Orthopedics,NY,2026-01-05 08:00:00
+P0042,Novak Medical Group 42,,IL,2026-01-05 08:00:00
+P0043,Fischer Medical Group 43,Orthopedics,FL,2026-01-05 08:00:00
+P0044,Garcia Medical Group 44,Pediatrics,NY,2026-01-05 08:00:00
+P0045,Ortiz Medical Group 45,Radiology,CA,2026-01-05 08:00:00
+P0046,Costa Medical Group 46,Orthopedics,AZ,2026-01-05 08:00:00
+P0047,Haddad Medical Group 47,,NC,2026-01-05 08:00:00
+P0048,Novikova Medical Group 48,Radiology,AZ,2026-01-05 08:00:00
+P0049,Weber Medical Group 49,Physical Therapy,IL,2026-01-05 08:00:00
+P0050,Ahmed Medical Group 50,Orthopedics,NC,2026-01-05 08:00:00
+P0051,Sharma Medical Group 51,Dermatology,AZ,2026-01-05 08:00:00
+P0052,Novikova Medical Group 52,,FL,2026-01-05 08:00:00
+P0053,Patel Medical Group 53,Radiology,fl,2026-01-05 08:00:00
+P0054,Ortiz Medical Group 54,Cardiology,NC,2026-01-05 08:00:00
+P0055,Ahmed Medical Group 55,Family Medicine,IL,2026-01-05 08:00:00
+P0056,Reyes Medical Group 56,Pediatrics,TX,2026-01-05 08:00:00
+P0057,Bennett Medical Group 57,Physical Therapy,NC,2026-01-05 08:00:00
+P0058,Fischer Medical Group 58,Internal Medicine,AZ,2026-01-05 08:00:00
+P0059,Reyes Medical Group 59,Internal Medicine,NY,2026-01-05 08:00:00
+P0060,Nakamura Medical Group 60,Dermatology,WA,2026-01-05 08:00:00

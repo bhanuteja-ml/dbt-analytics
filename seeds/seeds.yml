@@ -1,0 +1,40 @@
+version: 2
+
+seeds:
+  - name: raw_members
+    description: "Synthetic member roster as landed from the source system (includes duplicate re-send rows)."
+    config:
+      column_types:
+        member_id: varchar
+        date_of_birth: date
+        enrolled_date: date
+        updated_at: timestamp
+
+  - name: raw_providers
+    description: "Synthetic provider directory as landed from the source system."
+    config:
+      column_types:
+        provider_id: varchar
+        updated_at: timestamp
+
+  - name: raw_claims
+    description: "Synthetic claim headers as landed from the source system."
+    config:
+      column_types:
+        claim_id: varchar
+        member_id: varchar
+        provider_id: varchar
+        claim_date: date
+        received_date: date
+        updated_at: timestamp
+
+  - name: raw_claim_lines
+    description: "Synthetic claim lines as landed (includes duplicate lines, a few invalid negative-paid lines, and a few orphan lines)."
+    config:
+      column_types:
+        line_id: varchar
+        claim_id: varchar
+        units: integer
+        billed_cents: integer
+        allowed_cents: integer
+        paid_cents: integer
