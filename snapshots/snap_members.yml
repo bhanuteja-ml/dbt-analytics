@@ -1,0 +1,12 @@
+version: 2
+
+snapshots:
+  - name: snap_members
+    description: "SCD2 history of member attributes (plan_type, state, demographics). Timestamp strategy on the source updated_at: when a member's attributes change in a later load, the prior row is closed (dbt_valid_to set) and a new current row opens."
+    relation: ref('stg_members')
+    config:
+      schema: snapshots
+      unique_key: member_id
+      strategy: timestamp
+      updated_at: updated_at
+      invalidate_hard_deletes: true
