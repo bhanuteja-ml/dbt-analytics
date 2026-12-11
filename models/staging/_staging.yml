@@ -1,0 +1,114 @@
+version: 2
+
+models:
+  - name: stg_members
+    description: "One row per member, deduplicated from the raw roster extract (latest updated_at wins). Names trimmed, state normalized to uppercase, empty gender treated as unknown (null)."
+    columns:
+      - name: member_id
+        description: "Unique member identifier."
+        data_tests:
+          - unique
+          - not_null
+      - name: first_name
+        description: "Member first name (trimmed)."
+      - name: last_name
+        description: "Member last name (trimmed)."
+      - name: date_of_birth
+        description: "Member date of birth."
+      - name: gender
+        description: "Member gender as reported by source; null when not reported."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["F", "M"]
+      - name: state
+        description: "Two-letter US state code, normalized to uppercase."
+      - name: plan_type
+        description: "Health plan product type."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["ppo", "hmo", "epo", "hdhp"]
+      - name: enrolled_date
+        description: "Date the member enrolled."
+      - name: updated_at
+        description: "Source last-updated timestamp; snapshot change tracking keys off this column."
+
+  - name: stg_providers
+    description: "One row per provider from the directory extract. Empty specialty is treated as unknown (null)."
+    columns:
+      - name: provider_id
+        description: "Unique provider identifier."
+        data_tests:
+          - unique
+          - not_null
+      - name: provider_name
+        description: "Provider organization name."
+      - name: specialty
+        description: "Clinical specialty; null when not reported by source."
+      - name: state
+        description: "Two-letter US state code, normalized to uppercase."
+      - name: updated_at
+        description: "Source last-updated timestamp."
+
+  - name: stg_claims
+    description: "One row per claim header, deduplicated (latest updated_at wins), status normalized to lowercase."
+    columns:
+      - name: claim_id
+        description: "Unique claim identifier."
+        data_tests:
+          - unique
+          - not_null
+      - name: member_id
+        description: "Member who received the service."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_members')
+                field: member_id
+      - name: provider_id
+        description: "Provider who delivered the service."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_providers')
+                field: provider_id
+      - name: claim_date
+        description: "Date of service."
+        data_tests:
+          - not_null
+      - name: received_date
+        description: "Date the claim was received for adjudication."
+      - name: claim_status
+        description: "Adjudication status."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["paid", "denied", "pending", "adjusted"]
+      - name: updated_at
+        description: "Source last-updated timestamp; incremental watermark for fct_claims."
+
+  - name: stg_claim_lines
+    description: "One row per claim line with amounts in dollars. Duplicate lines collapsed; invalid negative-paid lines dropped. Orphan lines (no matching claim) remain here and are excluded by the intermediate rollup's inner join."
+    columns:
+      - name: line_id
+        description: "Unique claim-line identifier."
+        data_tests:
+          - unique
+          - not_null
+      - name: claim_id
+        description: "Parent claim identifier."
+        data_tests:
+          - not_null
+      - name: procedure_code
+        description: "Procedure code billed on the line."
+      - name: units
+        description: "Units of service on the line."
+      - name: billed_amount
+        description: "Amount billed by the provider, in dollars."
+      - name: allowed_amount
+        description: "Contractually allowed amount, in dollars."
+      - name: paid_amount
+        description: "Amount paid by the plan, in dollars. Zero for denied/pending claims."

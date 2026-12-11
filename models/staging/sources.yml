@@ -1,0 +1,41 @@
+version: 2
+
+sources:
+  - name: raw
+    description: "Raw landed tables (dbt seeds standing in for source-system extracts)."
+    schema: raw
+    loaded_at_field: updated_at
+    freshness:
+      warn_after: { count: 48, period: hour }
+      error_after: { count: 96, period: hour }
+    tables:
+      - name: raw_members
+        description: "Member roster extract. May contain duplicate rows from source re-sends."
+        columns:
+          - name: member_id
+            description: "Source member identifier (not unique in raw — duplicates exist)."
+          - name: updated_at
+            description: "Source last-updated timestamp; drives the SCD2 snapshot."
+
+      - name: raw_providers
+        description: "Provider directory extract."
+        columns:
+          - name: provider_id
+            description: "Source provider identifier."
+
+      - name: raw_claims
+        description: "Claim header extract, one row per claim."
+        columns:
+          - name: claim_id
+            description: "Source claim identifier."
+          - name: updated_at
+            description: "Source last-updated timestamp; used as the incremental watermark downstream."
+
+      - name: raw_claim_lines
+        description: "Claim line extract. Contains duplicates, invalid negative-paid rows, and orphan lines by design (synthetic messiness)."
+        loaded_at_field: null
+        columns:
+          - name: line_id
+            description: "Source claim-line identifier (not unique in raw — duplicates exist)."
+          - name: claim_id
+            description: "Parent claim identifier; a few lines reference claims that do not exist."
