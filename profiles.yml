@@ -1,0 +1,10 @@
+# Local DuckDB profile — no credentials involved, safe to commit for this
+# portfolio project. Run dbt with: dbt build --profiles-dir .
+dbt_analytics:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: target/analytics.duckdb
+      schema: main
+      threads: 4
